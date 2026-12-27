@@ -1,0 +1,47 @@
+/* 炫彩棱镜 · 52dp 可见圆球 / 68dp 系统窗口；保留日蚀版的双轨道构图。 */
+:root{
+  --dsw-alias-bg-layer-1:#f8f9ff;
+  --dsw-alias-bg-layer-2:#ebeffa;
+  --dsw-alias-bg-overlay:#f8f9ff;
+  --dsw-alias-border-l1:#d7dcef;
+  --dsw-alias-label-primary:#20273b;
+  --dsw-alias-label-secondary:#4c5670;
+  --dsw-alias-brand-primary:#5844b6;
+  --dsw-alias-state-idle-primary:#6961b6;
+  --dsw-alias-state-warn-primary:#a66b19;
+  --dsw-alias-state-error-primary:#bb414e;
+  --dsw-alias-state-success-primary:#177a61;
+}
+.dsp-root{padding:2px 3px 3px;--prism-ring:conic-gradient(from 0deg,#5ce6da 0deg,#62b9ff 65deg,#a391ff 138deg,#ef8fc8 205deg,#ffd58f 270deg,#64e3bc 330deg,#5ce6da 360deg)}
+.dsp-orb,.dsp-root[data-tone='idle'] .dsp-orb{
+  position:relative;isolation:isolate;box-sizing:border-box;flex:none;
+  width:52px;height:52px;margin:5px;border:1px solid rgba(228,247,255,.86);border-radius:50%;opacity:1;
+  overflow:visible;background:radial-gradient(circle at 32% 23%,#d2f9ff 0%,#81d4df 17%,#746abb 53%,#26325f 84%);
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.66),inset 0 -7px 12px rgba(22,22,64,.38),
+             0 0 9px rgba(90,190,244,.66),0 3px 12px rgba(77,67,149,.34);
+  animation:prism-float 4s ease-in-out infinite,prism-hue 13s linear infinite;
+}
+.dsp-orb::before,.dsp-root[data-tone='busy'] .dsp-orb::before{
+  content:'';position:absolute;inset:-5px;border-radius:50%;pointer-events:none;opacity:1;
+  background:var(--prism-ring);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+  filter:drop-shadow(0 0 3px #b29af5);animation:prism-spin 6s linear infinite;
+}
+.dsp-orb::after{content:'';position:absolute;inset:4px 5px auto;height:18px;z-index:2;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 36% 0%,rgba(255,255,255,.82),rgba(255,255,255,.12) 68%,transparent 85%);transform:rotate(-20deg)}
+.eclipse-orbit{position:absolute;z-index:2;inset:-2px;border:1px solid rgba(212,245,255,.75);border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;animation:prism-spin 3s linear infinite;pointer-events:none}
+.eclipse-spark{position:absolute;top:-3px;left:50%;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 5px 2px #d3ffff,0 0 9px 3px #acafff}
+.dsp-ring,.dsp-root[data-tone='waiting'] .dsp-ring{inset:5px;z-index:1;opacity:.8;box-shadow:inset 0 0 0 1px rgba(245,250,255,.56),0 0 6px rgba(193,230,255,.78);animation:prism-breathe 2.4s ease-in-out infinite}
+.dsp-dot,.dsp-root[data-tone='busy'] .dsp-dot{z-index:2;width:14px;height:14px;border:1px solid rgba(255,255,255,.9);background:radial-gradient(circle at 35% 24%,#fff,#ccecff 38%,#9285e2 100%);box-shadow:0 0 8px 2px rgba(231,241,255,.88);animation:prism-heart 2.6s ease-in-out infinite}
+.dsp-root[data-tone='busy'] .dsp-orb::before{animation-duration:2s}
+.dsp-root[data-tone='waiting'] .dsp-orb::before{animation-duration:8s}
+.dsp-root[data-tone='failed'] .dsp-orb::before{animation-duration:12s}
+.dsp-badge{display:none}
+.dsp-card{background:#f8f9ff;border:1px solid #d7dcef;box-shadow:0 9px 22px rgba(42,49,105,.18),0 0 9px rgba(128,118,221,.12);color:#20273b}
+.dsp-headTitle{color:#20273b}.dsp-rowState,.dsp-foot,.dsp-emptyText{color:#4c5670}
+@keyframes prism-spin{to{transform:rotate(360deg)}}
+@keyframes prism-hue{to{filter:hue-rotate(360deg)}}
+@keyframes prism-float{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes prism-breathe{0%,100%{opacity:.54}50%{opacity:1}}
+@keyframes prism-heart{0%,100%{transform:scale(.85)}50%{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.dsp-orb,.dsp-orb::before,.eclipse-orbit,.dsp-ring,.dsp-dot{animation:none!important}}

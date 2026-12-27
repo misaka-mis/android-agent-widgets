@@ -1,0 +1,57 @@
+/* 日蚀 · 系统悬浮 WebView 强对比动效 demo，复用原版状态卡结构。 */
+:root{
+  --dsw-alias-bg-layer-1:#0c1019;
+  --dsw-alias-bg-layer-2:#1d2934;
+  --dsw-alias-bg-overlay:#111a26;
+  --dsw-alias-border-l1:#45515c;
+  --dsw-alias-label-primary:#f3f1e9;
+  --dsw-alias-label-secondary:#bdc6cf;
+  --dsw-alias-brand-primary:#f4c767;
+  --dsw-alias-state-idle-primary:#e5b95e;
+  --dsw-alias-state-warn-primary:#f6ad59;
+  --dsw-alias-state-error-primary:#f17b77;
+  --dsw-alias-state-success-primary:#94d3b3;
+}
+.dsp-root{padding:2px 3px 3px;--eclipse-core:#f4c767;--eclipse-glow:rgba(244,190,89,.7)}
+.dsp-root[data-tone='busy']{--eclipse-core:#f9d37a;--eclipse-glow:rgba(255,195,73,.96)}
+.dsp-root[data-tone='waiting']{--eclipse-core:#ffa75e;--eclipse-glow:rgba(255,136,64,.85)}
+.dsp-root[data-tone='failed']{--eclipse-core:#fa777b;--eclipse-glow:rgba(238,73,87,.72)}
+.dsp-root[data-tone='done']{--eclipse-core:#a9f0cb;--eclipse-glow:rgba(116,227,174,.75)}
+.dsp-orb,.dsp-root[data-tone='idle'] .dsp-orb{
+  position:relative;isolation:isolate;flex:none;box-sizing:border-box;
+  width:68px;height:68px;margin:8px;border:1px solid rgba(255,234,183,.58);border-radius:50%;opacity:1;
+  overflow:visible;background:radial-gradient(circle at 38% 29%,#26364a 0%,#101925 41%,#070c15 76%);
+  box-shadow:inset 0 1px 5px rgba(255,224,154,.38),inset 0 -9px 16px #030509,
+             0 0 4px 1px var(--eclipse-glow),0 0 18px 3px rgba(225,155,56,.45),0 6px 17px rgba(0,0,0,.42);
+  animation:eclipse-float 3.6s ease-in-out infinite;
+}
+.dsp-orb:hover{transform:scale(1.04)}
+.dsp-orb:active{transform:scale(.93)}
+.dsp-orb::before,.dsp-root[data-tone='busy'] .dsp-orb::before{
+  content:'';position:absolute;inset:-9px;border-radius:50%;opacity:1;pointer-events:none;
+  background:conic-gradient(from 8deg,transparent 0deg,var(--eclipse-core) 53deg,#fff6d8 72deg,transparent 107deg,
+     transparent 160deg,var(--eclipse-core) 205deg,transparent 236deg,transparent 285deg,var(--eclipse-core) 326deg,transparent 360deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  filter:drop-shadow(0 0 6px var(--eclipse-core));animation:eclipse-turn 5s linear infinite;
+}
+.dsp-orb::after{
+  content:'';position:absolute;z-index:1;inset:5px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at 34% 17%,rgba(255,245,209,.22),transparent 48%);
+  box-shadow:inset 0 1px 2px rgba(255,238,191,.2);
+}
+.eclipse-orbit{position:absolute;z-index:2;inset:-4px;border:1px solid rgba(255,221,151,.42);border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;animation:eclipse-turn 2.8s linear infinite;pointer-events:none}
+.eclipse-spark{position:absolute;top:-4px;left:50%;width:6px;height:6px;border-radius:50%;background:#fff8dc;box-shadow:0 0 5px 2px #ffe398,0 0 12px 4px var(--eclipse-glow)}
+.dsp-ring,.dsp-root[data-tone='waiting'] .dsp-ring{inset:8px;z-index:1;opacity:.9;box-shadow:inset 0 0 0 1px rgba(255,204,104,.55),0 0 8px 1px var(--eclipse-glow);animation:eclipse-breathe 2.6s ease-in-out infinite}
+.dsp-dot,.dsp-root[data-tone='busy'] .dsp-dot{z-index:2;width:22px;height:22px;border:1px solid var(--eclipse-core);background:radial-gradient(circle at 35% 28%,#172332,#060a11 70%);box-shadow:0 0 9px 2px var(--eclipse-glow),inset 0 0 4px rgba(255,211,116,.2);animation:eclipse-heart 2.5s ease-in-out infinite}
+.dsp-root[data-tone='busy'] .dsp-orb::before{animation-duration:1.9s}
+.dsp-root[data-tone='waiting'] .dsp-orb::before{animation-duration:7s}
+.dsp-root[data-tone='failed'] .dsp-orb::before{animation-duration:11s}
+.dsp-badge{display:none}
+.dsp-card{background:#111a26;border:1px solid #8b754a;box-shadow:0 12px 26px rgba(0,0,0,.32),0 0 15px rgba(238,179,82,.22);color:#f3f1e9}
+.dsp-headTitle{color:#f3f1e9}.dsp-rowState,.dsp-foot,.dsp-emptyText{color:#bdc6cf}
+@keyframes eclipse-turn{to{transform:rotate(360deg)}}
+@keyframes eclipse-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes eclipse-breathe{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes eclipse-heart{0%,100%{transform:scale(.88);opacity:.78}50%{transform:scale(1.1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.dsp-orb,.dsp-orb::before,.eclipse-orbit,.dsp-ring,.dsp-dot{animation:none!important}}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><style>
+:root {
+  --dsw-alias-bg-layer-1:#fcfdfd;
+  --dsw-alias-bg-layer-2:#edf2f7;
+  --dsw-alias-bg-overlay:#fcfdfd;
+  --dsw-alias-border-l1:#dce3e9;
+  --dsw-alias-label-primary:#202830;
+  --dsw-alias-label-secondary:#566675;
+  --dsw-alias-brand-primary:#4381d4;
+  --dsw-alias-state-idle-primary:#8c9aa7;
+  --dsw-alias-state-warn-primary:#c68c35;
+  --dsw-alias-state-error-primary:#c45a59;
+  --dsw-alias-state-success-primary:#4d9d79;
+}
+/* ORIGINAL_DSH_CSS */
+html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;font-family:system-ui,"Noto Sans CJK SC",sans-serif}
+[hidden]{display:none!important}
+.dsp-root,.dsp-root[data-tone]{position:relative;right:auto;bottom:auto;box-sizing:border-box;width:100%;height:100%;padding:2px;gap:10px;justify-content:flex-end}
+.dsp-card{width:calc(100% - 4px);flex:none;max-height:calc(100% - 100px);overflow:hidden}
+.dsp-orb{flex:none;touch-action:none}
+@media (max-width:480px){.dsp-root{right:auto;bottom:auto}.dsp-orb{width:46px;height:46px}}
+/* DEMO_CSS */
+/* TASK_BUBBLE_CSS */
+.dsp-detail{margin:2px 6px 0;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:17px;overflow-wrap:anywhere;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.dsp-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 6px 0;color:var(--dsw-alias-label-secondary);font-size:10.5px;line-height:15px}
+.dsp-progress{font-variant-numeric:tabular-nums;font-weight:600;color:var(--dsw-alias-label-primary)}
+.dsp-updated{margin-left:auto;text-align:right;white-space:nowrap}
+</style></head><body>
+<div class="dsp-root" data-tone="idle">
+<section class="dsp-card" role="dialog" aria-label="实时任务" hidden>
+  <div class="dsp-head"><span class="dsp-headDot" aria-hidden="true"></span><h2 class="dsp-headTitle">实时任务</h2><span class="dsp-headSpacer"></span><button class="dsp-close" type="button" aria-label="收起">×</button></div>
+  <ul class="dsp-list" hidden><li class="dsp-row" data-state="busy"><span class="dsp-rowDot"></span><span class="dsp-rowTitle">当前任务</span><span class="dsp-rowState">在忙</span></li></ul>
+  <p class="dsp-detail" hidden></p>
+  <div class="dsp-meta" hidden><span class="dsp-progress"></span><span class="dsp-updated"></span></div>
+  <div class="dsp-empty"><p class="dsp-emptyTitle">现在没有在跑的任务</p><p class="dsp-emptyText">空闲中，有事我会在这里冒泡。</p></div>
+  <p class="dsp-foot">点泡泡展开或收起。</p>
+</section>
+<button class="dsp-orb" type="button" aria-label="任务小泡泡" aria-expanded="false"><span class="eclipse-orbit" aria-hidden="true"><span class="eclipse-spark"></span></span><span class="dsp-ring" aria-hidden="true"></span><span class="dsp-dot" aria-hidden="true"></span><span class="dsp-badge" aria-hidden="true" hidden>1</span></button>
+</div>
+<script>
+'use strict';
+const root=document.querySelector('.dsp-root'), card=document.querySelector('.dsp-card'),orb=document.querySelector('.dsp-orb');
+const row=document.querySelector('.dsp-row'), rowState=document.querySelector('.dsp-rowState');
+const rowTitle=document.querySelector('.dsp-rowTitle'), list=document.querySelector('.dsp-list');
+const detailEl=document.querySelector('.dsp-detail'), metaEl=document.querySelector('.dsp-meta');
+const progressEl=document.querySelector('.dsp-progress'), updatedEl=document.querySelector('.dsp-updated');
+const empty=document.querySelector('.dsp-empty'), badge=document.querySelector('.dsp-badge');
+let opened=false, tone='idle', timer=null, touched=false;
+function openCard(value){
+  opened=value; card.hidden=!value; orb.setAttribute('aria-expanded',String(value));
+  if (window.Android) Android.resize(value);
+}
+orb.addEventListener('click',()=>{
+  if(window.Android && Android.consumeDrag()) return;
+  clearTimeout(timer);openCard(!opened);
+});
+document.querySelector('.dsp-close').addEventListener('click',()=>{clearTimeout(timer);openCard(false)});
+window.setBubbleState=(state,label,detail,progress,updated)=>{
+  const next=state==='running'?'busy':state==='waiting'?'waiting':state==='failed'?'failed':state==='completed'?'done':'idle';
+  const previous=tone;tone=next;root.dataset.tone=tone;
+  const active=tone!=='idle';badge.hidden=!active;list.hidden=!active;empty.hidden=active;
+  detailEl.hidden=!(active && detail);metaEl.hidden=!(active && (progress || updated));
+  row.dataset.state=tone;rowState.textContent=({busy:'在忙',waiting:'等你确认',failed:'出错了',done:'刚做完'})[tone]||'';
+  rowTitle.textContent=label||'当前任务';
+  detailEl.textContent=active?(detail||''):'';
+  progressEl.textContent=active?(progress||''):'';
+  updatedEl.textContent=active&&updated?updated+' 更新':'';
+  if(previous==='idle' && active && !opened){openCard(true);clearTimeout(timer);timer=setTimeout(()=>openCard(false),3200)}
+};
+</script></body></html>
